@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema Web de Adoção de Animais - Gerenciamento de animais disponíveis e registro de adoções.">
+    <title>Sistema de Adoção de Animais</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <div class="brand">
+                <span class="brand-icon" aria-hidden="true">🐾</span>
+                <div>
+                    <h1>Sistema de Adoção de Animais</h1>
+                    <p class="subtitle">Gerenciamento de animais disponíveis e registro de adoções</p>
+                </div>
+            </div>
+            <nav class="header-nav" aria-label="Navegação principal">
+                <a href="#secao-cadastro">Cadastrar Animal</a>
+                <a href="#secao-animais">Animais</a>
+                <a href="#secao-adocao">Registrar Adoção</a>
+                <a href="#secao-adocoes">Adoções</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-content">
+            <section id="mensagem-container" class="mensagem-container" role="alert" aria-live="polite">
+        </section>
+
+       
+        <div class="forms-grid">
+           
+            <section id="secao-cadastro" class="card" aria-labelledby="titulo-form-animal">
+                <div class="card-header">
+                    <h2 id="titulo-form-animal">Cadastrar Animal</h2>
+                    <span class="badge badge-info" id="modo-formulario">Novo Cadastro</span>
+                </div>
+
+                <form id="form-animal" class="form-grid" novalidate>
+                    <input type="hidden" id="animal-id" name="id">
+
+                    <div class="form-group form-group-full">
+                        <label for="nome">Nome do Animal <span class="required" aria-hidden="true">*</span></label>
+                        <input
+                            type="text"
+                            id="nome"
+                            name="nome"
+                            placeholder="Ex: Rex"
+                            required
+                            maxlength="100"
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="especie">Espécie <span class="required" aria-hidden="true">*</span></label>
+                        <input
+                            type="text"
+                            id="especie"
+                            name="especie"
+                            list="lista-especies"
+                            placeholder="Ex: Cachorro"
+                            required
+                            maxlength="50"
+                        >
+                        <datalist id="lista-especies">
+                            <option value="Cachorro"></option>
+                            <option value="Gato"></option>
+                            <option value="Ave"></option>
+                            <option value="Coelho"></option>
+                            <option value="Outro"></option>
+                        </datalist>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="raca">Raça <span class="required" aria-hidden="true">*</span></label>
+                        <input
+                            type="text"
+                            id="raca"
+                            name="raca"
+                            placeholder="Ex: Caramelo"
+                            required
+                            maxlength="80"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="idade">Idade (anos) <span class="required" aria-hidden="true">*</span></label>
+                        <input
+                            type="number"
+                            id="idade"
+                            name="idade"
+                            placeholder="Ex: 3"
+                            min="0"
+                            max="50"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="porte">Porte <span class="required" aria-hidden="true">*</span></label>
+                        <select id="porte" name="porte" required>
+                            <option value="" disabled selected>Selecione o porte</option>
+                            <option value="Pequeno">Pequeno</option>
+                            <option value="Médio">Médio</option>
+                            <option value="Grande">Grande</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions form-group-full">
+                        <button type="submit" id="btn-salvar" class="btn btn-primary">
+                            Salvar Animal
+                        </button>
+                        <button type="button" id="btn-cancelar" class="btn btn-secondary" hidden>
+                            Cancelar Edição
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+       
+            <section id="secao-adocao" class="card" aria-labelledby="titulo-form-adocao">
+                <div class="card-header">
+                    <h2 id="titulo-form-adocao">Registrar Adoção</h2>
+                    <span class="badge badge-disponivel">Apenas Disponíveis</span>
+                </div>
+
+                <form id="form-adocao" class="form-grid" novalidate>
+                    <div class="form-group form-group-full">
+                        <label for="id-animal-adocao">Animal Disponível <span class="required" aria-hidden="true">*</span></label>
+                        <select id="id-animal-adocao" name="id_animal" required>
+                            <option value="" disabled selected>Selecione um animal disponível</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group form-group-full">
+                        <label for="nome-adotante">Nome do Adotante <span class="required" aria-hidden="true">*</span></label>
+                        <input
+                            type="text"
+                            id="nome-adotante"
+                            name="nome_adotante"
+                            placeholder="Ex: Maria Silva"
+                            required
+                            maxlength="120"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefone-adotante">Telefone <span class="required" aria-hidden="true">*</span></label>
+                        <input
+                            type="tel"
+                            id="telefone-adotante"
+                            name="telefone"
+                            placeholder="Ex: (83) 99999-9999"
+                            required
+                            maxlength="20"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email-adotante">E-mail <span class="required" aria-hidden="true">*</span></label>
+                        <input
+                            type="email"
+                            id="email-adotante"
+                            name="email"
+                            placeholder="Ex: maria@email.com"
+                            required
+                            maxlength="120"
+                        >
+                    </div>
+
+                    <div class="form-actions form-group-full">
+                        <button type="submit" id="btn-adotar" class="btn btn-success">
+                            Confirmar Adoção
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </div>
+
+      
+        <section id="secao-animais" class="card" aria-labelledby="titulo-lista-animais">
+            <div class="card-header card-header-wrap">
+                <div>
+                    <h2 id="titulo-lista-animais">Animais Cadastrados</h2>
+                    <p class="section-description">Consulte, edite, adote ou remova animais cadastrados no sistema.</p>
+                </div>
+
+                <div class="filter-bar">
+                    <div class="filter-group">
+                        <label for="busca-animal" class="sr-only">Buscar animal</label>
+                        <input
+                            type="search"
+                            id="busca-animal"
+                            placeholder="Buscar por nome, espécie ou raça..."
+                        >
+                    </div>
+                    <div class="filter-group">
+                        <label for="filtro-status" class="sr-only">Filtrar por status</label>
+                        <select id="filtro-status">
+                            <option value="todos">Todos os status</option>
+                            <option value="Disponível">Disponível</option>
+                            <option value="Adotado">Adotado</option>
+                        </select>
+                    </div>
+                    <button type="button" id="btn-atualizar-animais" class="btn btn-outline">
+                        Atualizar
+                    </button>
+                </div>
+            </div>
+
+            <div id="lista-animais" class="animals-grid" aria-live="polite">
+                <p class="empty-state">Nenhum animal cadastrado no momento.</p>
+            </div>
+        </section>
+
+        
+        <section id="secao-adocoes" class="card" aria-labelledby="titulo-lista-adocoes">
+            <div class="card-header card-header-wrap">
+                <div>
+                    <h2 id="titulo-lista-adocoes">Adoções Realizadas</h2>
+                    <p class="section-description">Histórico de adoções registradas.</p>
+                </div>
+                <button type="button" id="btn-atualizar-adocoes" class="btn btn-outline">
+                    Atualizar Adoções
+                </button>
+            </div>
+
+            <div class="table-responsive">
+                <table id="tabela-adocoes" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID Animal</th>
+                            <th>Adotante</th>
+                            <th>Telefone</th>
+                            <th>E-mail</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista-adocoes">
+                        <tr class="empty-row">
+                            <td colspan="4">Nenhuma adoção registrada até o momento.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p>Sistema Web de Adoção de Animais &mdash; Consumindo API REST FastAPI</p>
+        </div>
+    </footer>
+
+
+    <div id="modal-detalhes" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-detalhes" hidden>
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="titulo-modal-detalhes">Detalhes do Animal</h3>
+                <button type="button" id="btn-fechar-detalhes" class="modal-close" aria-label="Fechar modal">&times;</button>
+            </div>
+            <div id="conteudo-detalhes" class="modal-body">
+              
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="btn-ok-detalhes" class="btn btn-primary">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+   
+    <div id="modal-confirmacao" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-confirmacao" hidden>
+        <div class="modal-card modal-card-sm">
+            <div class="modal-header">
+                <h3 id="titulo-modal-confirmacao">Confirmar Exclusão</h3>
+                <button type="button" id="btn-fechar-confirmacao" class="modal-close" aria-label="Fechar modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="texto-confirmacao">Tem certeza de que deseja excluir este animal? Esta ação não poderá ser desfeita.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="btn-cancelar-exclusao" class="btn btn-secondary">Cancelar</button>
+                <button type="button" id="btn-confirmar-exclusao" class="btn btn-danger">Excluir Animal</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
